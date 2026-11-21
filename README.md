@@ -4,6 +4,6 @@
 
 ## 已有模块
 
-*   `binary_tree/`：二叉树与二叉搜索树（BST）
+*   `binary_tree/`：二叉树与二叉搜索树（BST），哈夫曼树
 *   `linked_list/`：单链表
 *   `sorting/`：排序算法

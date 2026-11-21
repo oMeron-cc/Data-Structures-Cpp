@@ -15,6 +15,14 @@ add_executable(run_bst
 target_include_directories(run_bst PRIVATE binary_tree/include)
 
 
+# ========== huffman_tree ==========
+add_executable(run_huffman
+    binary_tree/main_huffman.cpp
+    binary_tree/src/huffman_tree.cpp
+)
+target_include_directories(run_huffman PRIVATE binary_tree/include)
+
+
 # ====== linked_list ======
 add_executable(run_list 
     linked_list/main.cpp 
