@@ -16,6 +16,7 @@ public:
     void preOrder() { preOrder(root_); std::cout << std::endl; }
     void inOrder() { inOrder(root_); std::cout << std::endl; }
     void postOrder() { postOrder(root_); std::cout << std::endl; }
+    void levelOrder() { levelOrder(root_); std::cout << std::endl; }
     int getHeight() { return getHeight(root_); }
     int size() { return size(root_); }
 
@@ -25,6 +26,7 @@ protected:
     void preOrder(TreeNode* node);
     void inOrder(TreeNode* node);
     void postOrder(TreeNode* node);
+    void levelOrder(TreeNode* node);
     int getHeight(TreeNode* node);
     int size(TreeNode* node);
 private:

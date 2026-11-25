@@ -16,7 +16,7 @@ int main() {
     cout << "前序遍历: "; bst.preOrder();
     cout << "中序遍历: "; bst.inOrder();
     cout << "后序遍历: "; bst.postOrder();
-    
+    cout << "层序遍历: ";  bst.levelOrder();
     cout << "树的高度: " << bst.getHeight() << endl;
     cout << "节点总数: " << bst.size() << endl;
 
