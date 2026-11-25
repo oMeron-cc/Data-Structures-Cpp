@@ -39,3 +39,11 @@ add_executable(run_sort
 )
 
 target_include_directories(run_sort PRIVATE sorting/include)
+
+
+# ========== graph ==========
+add_executable(run_graph
+    graph/main.cpp
+    graph/src/graph.cpp
+)
+target_include_directories(run_graph PRIVATE graph/include)
