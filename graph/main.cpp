@@ -1,35 +1,91 @@
 #include <iostream>
 #include <vector>
-#include "graph.h"
+#include "graph_traversal.h"
+#include "graph_algo.h"
 
 using namespace std;
 
 int main() {
-    int n = 5;
-    vector<vector<int>> adj(n);
+    // ==========================================
+    // 测试 1：基础无向图的 DFS 和 BFS
+    // ==========================================
+    cout << "=== 基础无向图遍历 ===" << endl;
+    int n1 = 5;
+    vector<vector<int>> adj1(n1);
 
-    // Lambda 表达式：定义了一个名叫 addEdge 的小函数
-    // [&] 表示捕获外部作用域的所有变量（按引用传递，所以能修改 adj）
-    auto addEdge = [&](int u, int v) {
-        adj[u].push_back(v);
-        adj[v].push_back(u);
+    // 保留 Lambda 表达式加边
+    auto addEdge1 = [&](int u, int v) {
+        adj1[u].push_back(v);
+        adj1[v].push_back(u);
     };
 
-    // 像普通函数一样调用它
-    addEdge(0, 1);
-    addEdge(0, 2);
-    addEdge(1, 3);
-    addEdge(1, 4);
+    addEdge1(0, 1);
+    addEdge1(0, 2);
+    addEdge1(1, 3);
+    addEdge1(1, 4);
 
     cout << "DFS: ";
-    vector<bool> visited_dfs(n, false);
-    dfs(0, adj, visited_dfs); 
+    vector<bool> visited_dfs(n1, false);
+    dfs(0, adj1, visited_dfs); 
     cout << endl;
 
     cout << "BFS: ";
-    vector<bool> visited_bfs(n, false);
-    bfs(0, adj, visited_bfs);
+    vector<bool> visited_bfs(n1, false);
+    bfs(0, adj1, visited_bfs);
     cout << endl;
+    cout << endl;
+
+
+    // ==========================================
+    // 测试 2：有向图的拓扑排序
+    // ==========================================
+    cout << "=== 拓扑排序 ===" << endl;
+    // 建一个有向图：0->1, 0->2, 1->3, 2->3
+    int n2 = 4;
+    vector<vector<int>> topoAdj(n2);
+    
+    // 这里可以用 Lambda，但有向图只需要加单向边
+    auto addDirectedEdge = [&](int u, int v) {
+        topoAdj[u].push_back(v);
+    };
+    
+    addDirectedEdge(0, 1);
+    addDirectedEdge(0, 2);
+    addDirectedEdge(1, 3);
+    addDirectedEdge(2, 3);
+
+    vector<int> topoBFS = topologicalSortBFS(n2, topoAdj);
+    cout << "拓扑排序(BFS入度法): ";
+    for (int x : topoBFS) cout << x << " ";
+    cout << endl;
+
+    vector<int> topoDFS = topologicalSortDFS(n2, topoAdj);
+    cout << "拓扑排序(DFS逆后序): ";
+    for (int x : topoDFS) cout << x << " ";
+    cout << endl;
+    cout << endl;
+
+
+    // ==========================================
+    // 测试 3：无向图的欧拉路径与欧拉回路
+    // ==========================================
+    cout << "=== 欧拉路径与回路 ===" << endl;
+    // 建一个正方形无向图：0-1-2-3-0 (所有度数都是2)
+    int n3 = 4;
+    vector<vector<int>> eulerAdj(n3);
+    
+    auto addUndirectedEdge = [&](int u, int v) {
+        eulerAdj[u].push_back(v);
+        eulerAdj[v].push_back(u);
+    };
+    
+    addUndirectedEdge(0, 1);
+    addUndirectedEdge(1, 2);
+    addUndirectedEdge(2, 3);
+    addUndirectedEdge(3, 0);
+
+    cout << "是否存在欧拉回路: " << (hasEulerianCircuit(n3, eulerAdj) ? "Yes" : "No") << endl;
+    cout << "是否存在欧拉路径: " << (hasEulerianPath(n3, eulerAdj) ? "Yes" : "No") << endl;
 
     return 0;
 }

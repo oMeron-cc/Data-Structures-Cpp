@@ -1,4 +1,4 @@
-#include "graph.h"
+#include "graph_traversal.h"
 #include <iostream>
 #include <queue>
 
