@@ -2,6 +2,7 @@
 #include <vector>
 #include "graph_traversal.h"
 #include "graph_algo.h"
+#include "union_find.h" // 别忘了加上这个头文件
 
 using namespace std;
 
@@ -13,7 +14,6 @@ int main() {
     int n1 = 5;
     vector<vector<int>> adj1(n1);
 
-    // 保留 Lambda 表达式加边
     auto addEdge1 = [&](int u, int v) {
         adj1[u].push_back(v);
         adj1[v].push_back(u);
@@ -40,11 +40,9 @@ int main() {
     // 测试 2：有向图的拓扑排序
     // ==========================================
     cout << "=== 拓扑排序 ===" << endl;
-    // 建一个有向图：0->1, 0->2, 1->3, 2->3
     int n2 = 4;
     vector<vector<int>> topoAdj(n2);
     
-    // 这里可以用 Lambda，但有向图只需要加单向边
     auto addDirectedEdge = [&](int u, int v) {
         topoAdj[u].push_back(v);
     };
@@ -70,7 +68,6 @@ int main() {
     // 测试 3：无向图的欧拉路径与欧拉回路
     // ==========================================
     cout << "=== 欧拉路径与回路 ===" << endl;
-    // 建一个正方形无向图：0-1-2-3-0 (所有度数都是2)
     int n3 = 4;
     vector<vector<int>> eulerAdj(n3);
     
@@ -86,6 +83,29 @@ int main() {
 
     cout << "是否存在欧拉回路: " << (hasEulerianCircuit(n3, eulerAdj) ? "Yes" : "No") << endl;
     cout << "是否存在欧拉路径: " << (hasEulerianPath(n3, eulerAdj) ? "Yes" : "No") << endl;
+    cout << endl;
+
+
+    // ==========================================
+    // 测试 4：并查集 (Union-Find)
+    // ==========================================
+    cout << "=== 并查集测试 ===" << endl;
+    int n4 = 5;
+    vector<int> parent(n4, -1); // 初始化，每个人都是根
+
+    unionSets(parent, 0, 1);
+    unionSets(parent, 2, 3);
+    unionSets(parent, 1, 3);
+
+    cout << "递归版 查找 0 和 3 是否连通: " << (findRecursive(parent, 0) == findRecursive(parent, 3) ? "是" : "否") << endl;
+    
+    // 重置 parent 测试非递归版
+    vector<int> parent2(n4, -1);
+    unionSets(parent2, 0, 1);
+    unionSets(parent2, 2, 3);
+    unionSets(parent2, 1, 3);
+    
+    cout << "非递归 查找 0 和 3 是否连通: " << (findIterative(parent2, 0) == findIterative(parent2, 3) ? "是" : "否") << endl;
 
     return 0;
 }

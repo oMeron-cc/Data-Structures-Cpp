@@ -46,5 +46,6 @@ add_executable(run_graph
     graph/main.cpp
     graph/src/graph_traversal.cpp
     graph/src/graph_algo.cpp
+    graph/src/union_find.cpp
 )
 target_include_directories(run_graph PRIVATE graph/include)
